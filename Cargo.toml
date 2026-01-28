@@ -1,0 +1,14 @@
+[package]
+name = "timer"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name="client"
+path="src/client/main.rs"
+
+[[bin]]
+name="daemon"
+path="src/daemon/main.rs"
+
+[dependencies]

@@ -5,10 +5,10 @@ edition = "2024"
 
 [[bin]]
 name="client"
-path="src/client/main.rs"
+path="client/src/main.rs"
 
 [[bin]]
 name="daemon"
-path="src/daemon/main.rs"
+path="daemon/src/main.rs"
 
 [dependencies]

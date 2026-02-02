@@ -1,16 +1,8 @@
-[package]
-name = "timer"
-version = "0.1.0"
-edition = "2024"
+[workspace]
+members = ["client", "core", "daemon"]
+resolver = "3"
 
-[[bin]]
-name="client"
-path="client/src/main.rs"
-
-[[bin]]
-name="daemon"
-path="daemon/src/main.rs"
-
-[dependencies]
-serde = { version = "1.0.228", features = ["derive"] }
+[workspace.dependencies]
+serde = "1.0.228" 
 serde_json = "1.0.149"
+

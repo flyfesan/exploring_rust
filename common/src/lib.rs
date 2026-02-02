@@ -20,7 +20,7 @@ pub enum RequestArg {
 
 #[derive(Serialize, Deserialize)]
 pub struct Request {
-    cmd: RequestCmd,
+    pub cmd: RequestCmd,
     #[serde(flatten)]
-    arg: RequestArg,
+    pub arg: RequestArg,
 }

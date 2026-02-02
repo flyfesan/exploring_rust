@@ -11,7 +11,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let req = serde_json::to_string(&Request::new(cmd))?;
 
     let mut stream = TcpStream::connect("127.0.0.1:4040")?;
-    let _ = stream.write_all(&req.as_bytes());
+    let _ = stream.write_all(req.as_bytes());
 
     Ok(())
 }

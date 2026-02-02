@@ -30,15 +30,12 @@ pub struct Cli {}
 
 impl Cli {
     pub fn parse() -> Result<ClientCmd, Box<dyn Error>> {
-        let parse_user_command_args = || match std::env::args().nth(2) {
-            Some(arg) => arg,
-            None => String::from(""),
-        };
+        let parse_user_command_args = std::env::args().nth(2).unwrap_or_default();
 
         let user_command = match std::env::args().nth(1) {
-            Some(command) if command == "new" => ClientCmd::New(parse_user_command_args()),
+            Some(command) if command == "new" => ClientCmd::New(parse_user_command_args),
             Some(command) if command == "stop" => {
-                ClientCmd::Stop(match parse_user_command_args().parse::<i32>() {
+                ClientCmd::Stop(match parse_user_command_args.parse::<i32>() {
                     Ok(res) => res,
                     Err(_) => {
                         return Err(format!(
@@ -50,7 +47,7 @@ impl Cli {
                 })
             }
             Some(command) if command == "start" => {
-                ClientCmd::Start(match parse_user_command_args().parse::<i32>() {
+                ClientCmd::Start(match parse_user_command_args.parse::<i32>() {
                     Ok(res) => res,
                     Err(_) => {
                         return Err(format!(

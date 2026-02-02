@@ -28,7 +28,7 @@ pub struct Request {
 
 impl Request {
     pub fn new(client_cmd: ClientCmd) -> Self {
-        let request = match client_cmd {
+        match client_cmd {
             ClientCmd::Start(id) => Request {
                 cmd: RequestCmd::Start,
                 arg: RequestArg::Id(id),
@@ -41,8 +41,6 @@ impl Request {
                 cmd: RequestCmd::New,
                 arg: RequestArg::Desc(desc),
             },
-        };
-
-        request
+        }
     }
 }

@@ -1,5 +1,5 @@
 [workspace]
-members = ["client", "core", "daemon"]
+members = ["client", "common", "daemon"]
 resolver = "3"
 
 [workspace.dependencies]

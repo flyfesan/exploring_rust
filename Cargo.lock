@@ -6,12 +6,13 @@ version = 4
 name = "client"
 version = "0.1.0"
 dependencies = [
+ "common",
  "serde",
  "serde_json",
 ]
 
 [[package]]
-name = "core"
+name = "common"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -22,6 +23,7 @@ dependencies = [
 name = "daemon"
 version = "0.1.0"
 dependencies = [
+ "common",
  "serde",
  "serde_json",
 ]

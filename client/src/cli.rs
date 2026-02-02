@@ -3,6 +3,8 @@
 
 use std::error::Error;
 
+use common::{Request, RequestArg, RequestCmd};
+
 pub enum ClientCmd {
     New(String),
     Start(i32),
@@ -24,6 +26,23 @@ help: session_timer [cmd] [sub_cmd]
                 - id: the id of the timer stop it.
 "
     .to_owned()
+}
+
+pub fn create_request(client_cmd: ClientCmd) -> Request {
+    match client_cmd {
+        ClientCmd::Start(id) => Request {
+            cmd: RequestCmd::Start,
+            arg: RequestArg::Id(id),
+        },
+        ClientCmd::Stop(id) => Request {
+            cmd: RequestCmd::Stop,
+            arg: RequestArg::Id(id),
+        },
+        ClientCmd::New(desc) => Request {
+            cmd: RequestCmd::New,
+            arg: RequestArg::Desc(desc),
+        },
+    }
 }
 
 pub struct Cli {}

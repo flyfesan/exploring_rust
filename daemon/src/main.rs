@@ -5,9 +5,9 @@ use std::{
 };
 
 fn handle_conn(stream: &mut TcpStream) {
-    let mut buf = [0; 128];
-    let _ = stream.read(&mut buf);
-    println!("Received message:\n{:?}", str::from_utf8(&buf));
+    let mut buf = String::new();
+    let _ = stream.read_to_string(&mut buf);
+    println!("Received message:\n{:?}", buf);
 }
 
 fn main() -> Result<(), Box<dyn Error>> {

@@ -7,4 +7,5 @@ edition = "2024"
 common = { path = "../common" }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true } 
+uuid = { workspace = true }
 

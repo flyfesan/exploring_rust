@@ -30,14 +30,14 @@ impl<'a> TcpStreamManager {
                 .expect("couldn't read mesage");
 
             buffer.extend(byte_list);
-            size += 0;
+            size += byte_count;
             if byte_count < self.message_chunk {
                 (&*self.stream).flush().expect("Couldn't flush");
                 break;
             }
         }
 
-        serde_json::from_slice(&buffer[..size]).expect("Couln't parse object")
+        serde_json::from_slice::<T>(&buffer[..size]).expect("Couln't parse object")
     }
 
     pub fn raw_write(&self, message: impl Serialize) {

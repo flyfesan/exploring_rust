@@ -1,4 +1,4 @@
-use std::{error::Error, fmt, net::TcpStream, sync::Arc};
+use std::{error::Error, net::TcpStream, sync::Arc};
 mod cli;
 
 use cli::Cli;
@@ -9,20 +9,6 @@ use crate::cli::create_request;
 
 struct Client {
     tcp_stream_manager: TcpStreamManager,
-}
-
-struct PrintableVec(Vec<u8>);
-
-impl fmt::Display for PrintableVec {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "[")?;
-        self.0
-            .iter()
-            .for_each(|value| write!(f, " {} ", value).expect("couldn't display vect values"));
-        write!(f, "]")?;
-
-        Ok(())
-    }
 }
 
 impl Client {
@@ -42,7 +28,9 @@ impl Client {
 
     pub fn receive(&self) -> Response {
         let mut buffer = Vec::<u8>::new();
-        self.tcp_stream_manager.raw_read(&mut buffer)
+        let res = self.tcp_stream_manager.raw_read(&mut buffer);
+        println!("Response:\n {}", res);
+        res
     }
 }
 

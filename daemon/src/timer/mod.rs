@@ -1,18 +1,14 @@
-use std::time::Duration;
-
 use chrono::{DateTime, Local};
 use common::request::RequestArg;
 use std::error::Error;
 use uuid::Uuid;
 
-#[derive(Default)]
 pub struct Timer {
     pub id: Uuid,
     pub name: String,
     pub desc: String,
     pub created_at: DateTime<Local>,
     pub session_count: i32,
-    pub duration: Duration,
 }
 
 impl Timer {
@@ -27,7 +23,7 @@ impl Timer {
             name,
             desc,
             session_count: 0,
-            ..Default::default()
+            created_at: Local::now(),
         })
     }
 

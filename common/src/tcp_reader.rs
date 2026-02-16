@@ -1,4 +1,4 @@
-use std::io::{Read, Write};
+use std::io::{BufRead, BufReader, Read, Write};
 use std::net::TcpStream;
 use std::sync::Arc;
 
@@ -47,5 +47,20 @@ impl<'a> TcpStreamManager {
             .expect("Couldn't send message to server");
 
         (&*self.stream).flush().expect("Couldn't flush stream");
+    }
+
+    pub fn buf_read<T>(&self) -> T
+    where
+        T: Deserialize<'a>,
+    {
+        let mut reader = BufReader::new(*self.stream);
+        let recv = Arc::new(
+            reader
+                .fill_buf()
+                .expect("Couldn't read received message from stream")
+                .to_vec(),
+        );
+
+        serde_json::from_slice(&*recv).expect("Couldn't parse received object")
     }
 }
